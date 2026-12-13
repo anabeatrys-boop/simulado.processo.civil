@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado | Processo Civil</title>
+<style>
+:root{--navy:#172554;--blue:#3157a4;--pale:#eef3ff;--ink:#1f2937;--muted:#64748b;--line:#dbe3ef;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box} body{margin:0;background:#f4f6fb;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#172554,#3157a4);color:white;padding:30px 18px}
+.wrap{max-width:850px;margin:auto;padding:0 16px}
+h1{margin:0 0 6px;font-size:clamp(1.7rem,5vw,2.3rem)} header p{margin:0;color:#e0e7ff}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{background:#ffffff1c;border:1px solid #ffffff40;border-radius:30px;padding:6px 12px;font-size:.9rem}
+main{padding:26px 0 60px}.intro,.question,.result{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px #1725540a}
+.intro h2{margin:0 0 6px;font-size:1.1rem}.intro p{margin:4px 0;color:var(--muted)}
+.progressbox{position:sticky;top:0;background:#f4f6fbeb;backdrop-filter:blur(8px);padding:10px 0;z-index:3}
+.progressline{height:8px;background:#dce4f2;border-radius:20px;overflow:hidden}.progressfill{height:100%;width:0;background:var(--blue);transition:width .2s}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.qnum{font-weight:750;color:var(--blue);font-size:.9rem}.type{font-size:.78rem;color:var(--muted);background:#f1f5f9;padding:4px 9px;border-radius:20px}
+.question h3{font-size:1.02rem;line-height:1.5;margin:0 0 14px}
+label.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}
+label.option:hover{background:var(--pale);border-color:#a8bce8}input{accent-color:var(--blue);margin-top:5px}
+textarea{width:100%;min-height:95px;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:inherit;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+button{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#e2e8f0;color:#1e293b}
+button:disabled{opacity:.5;cursor:not-allowed}
+.result{display:none;border-top:5px solid var(--blue)}.score{font-size:2rem;font-weight:800;color:var(--navy)}
+.feedback{padding:12px;border-radius:10px;margin:10px 0;background:#f8fafc;border:1px solid var(--line)}
+.correct{border-left:4px solid var(--green)}.wrong{border-left:4px solid var(--red)}
+.small{font-size:.9rem;color:var(--muted)}.disc-answer{white-space:pre-wrap}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media(max-width:600px){.intro,.question,.result{padding:16px}.qhead{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>PROCESSO CIVIL</h1>
+<p>Simulado de revisão — 4º período de Direito</p>
+<div class="meta"><span class="pill">15 questões</span><span class="pill">10 objetivas + 3 de aplicação + 2 discursivas</span><span class="pill">Correção ao finalizar</span></div>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<h2>Orientações</h2>
+<p>Responda às questões sem consultar o material. Nas questões objetivas, marque apenas uma alternativa. Nas questões abertas, escreva sua resposta no espaço indicado.</p>
+<p>Ao finalizar, clique em <strong>Entregar simulado</strong> para ver sua pontuação nas questões objetivas e conferir comentários de correção. As respostas discursivas ficam disponíveis para sua revisão, mas não recebem nota automática.</p>
+</section>
+<div class="progressbox"><div class="small" id="progressText">0 de 15 questões respondidas</div><div class="progressline"><div class="progressfill" id="progressFill"></div></div></div>
+<form id="quiz">
+<div id="questions"></div>
+<div class="actions"><button type="button" class="primary" id="submitBtn">Entregar simulado</button><button type="reset" class="secondary" id="resetBtn">Recomeçar</button></div>
+</form>
+<section class="result" id="result" aria-live="polite"></section>
+</main>
+<footer>Simulado de estudo • Processo Civil</footer>
+<script>
+const qs = [
+{t:"objetiva",q:"De acordo com o art. 343 do CPC, a reconvenção é:",o:["Uma forma de defesa utilizada exclusivamente para contestar os argumentos do autor.","Uma pretensão própria do réu, conexa com a ação principal ou com o fundamento da defesa.","Um recurso utilizado pelo réu para modificar a decisão judicial.","Uma manifestação obrigatória apresentada após a contestação."],a:1,e:"A reconvenção permite ao réu formular pretensão própria, desde que conexa com a ação principal ou com o fundamento da defesa (art. 343, caput)."},
+{t:"objetiva",q:"Sobre a reconvenção, assinale a alternativa correta:",o:["Somente pode ser apresentada se o réu também apresentar contestação.","Deve ser apresentada obrigatoriamente em processo separado.","Pode ser proposta independentemente do oferecimento de contestação.","Não admite a participação de terceiros em nenhuma hipótese."],a:2,e:"O § 6º do art. 343 prevê expressamente que o réu pode propor reconvenção independentemente de oferecer contestação."},
+{t:"objetiva",q:"Qual é o prazo para o autor apresentar resposta à reconvenção?",o:["5 dias.","10 dias.","15 dias.","30 dias."],a:2,e:"O autor será intimado, na pessoa de seu advogado, para responder à reconvenção no prazo de 15 dias (art. 343, § 1º)."},
+{t:"objetiva",q:"Nos termos do art. 344 do CPC, ocorre revelia quando:",o:["O autor deixa de apresentar documentos indispensáveis à ação.","O réu não apresenta contestação no prazo legal.","O réu apresenta contestação fora do prazo, mas comparece à audiência.","O autor deixa de comparecer à audiência de conciliação."],a:1,e:"A revelia decorre da ausência de contestação pelo réu, regularmente citado, no prazo legal (art. 344)."},
+{t:"objetiva",q:"A revelia produz, como principal efeito:",o:["A procedência automática dos pedidos do autor.","A extinção imediata do processo.","A presunção de veracidade das alegações de fato formuladas pelo autor.","A impossibilidade de o réu participar posteriormente do processo."],a:2,e:"O art. 344 estabelece presunção de veracidade das alegações de fato, não procedência automática dos pedidos."},
+{t:"objetiva",q:"Conforme o art. 345 do CPC, a presunção de veracidade decorrente da revelia não ocorre quando:",o:["O réu deixa de apresentar contestação.","O autor apresenta pedido de indenização.","Havendo pluralidade de réus, algum deles apresentar contestação.","O réu deixa de comparecer à audiência."],a:2,e:"É uma das exceções do art. 345, I: havendo pluralidade de réus, se algum contestar a ação, não se aplica o efeito material da revelia aos demais."},
+{t:"objetiva",q:"De acordo com o art. 346 do CPC, o réu revel:",o:["Não poderá mais participar do processo.","Poderá intervir no processo em qualquer fase, recebendo-o no estado em que se encontrar.","Terá direito à reabertura automática de todos os prazos processuais.","Poderá apresentar contestação a qualquer momento, sem restrições."],a:1,e:"O revel pode intervir em qualquer fase, mas recebe o processo no estado em que se encontra (art. 346)."},
+{t:"objetiva",q:"O art. 350 do CPC prevê a manifestação do autor quando o réu alegar:",o:["Apenas questões relacionadas à competência do juízo.","Fatos impeditivos, modificativos ou extintivos do direito do autor.","Exclusivamente a incompetência absoluta.","Apenas a existência de coisa julgada."],a:1,e:"O art. 350 trata da oitiva do autor quando o réu alegar fato impeditivo, modificativo ou extintivo do direito do autor."},
+{t:"objetiva",q:"O prazo para o autor se manifestar nas hipóteses dos arts. 350 e 351 do CPC é de:",o:["5 dias.","10 dias.","15 dias.","20 dias."],a:2,e:"Em ambas as hipóteses, o CPC prevê prazo de 15 dias para o autor se manifestar."},
+{t:"objetiva",q:"A improcedência liminar do pedido, prevista no art. 332 do CPC, pode ocorrer quando:",o:["O réu apresenta contestação e comprova que o autor não possui razão.","O juiz verifica que o pedido se enquadra nas hipóteses legais, independentemente da citação do réu.","O autor deixa de comparecer à audiência de conciliação.","O processo já passou pela fase de produção de provas."],a:1,e:"O art. 332 permite julgamento liminar de improcedência, antes da citação, nas hipóteses legais e quando não houver necessidade de fase instrutória."},
+{t:"aplicação",q:"O réu apresenta contestação e, no mesmo momento, formula uma pretensão própria contra o autor, relacionada ao fundamento da defesa. a) Qual instrumento processual está sendo utilizado? b) Qual dispositivo do CPC o regulamenta?",aText:"",e:"A resposta esperada é reconvenção, regulamentada pelo art. 343 do CPC."},
+{t:"aplicação",q:"Em uma ação com dois réus, apenas um deles apresenta contestação. O outro permanece inerte. Considerando o art. 345 do CPC, a presunção de veracidade decorrente da revelia será aplicada ao réu que não contestou? Justifique.",aText:"",e:"Em regra, não se aplica o efeito material da revelia ao réu inerte nessa situação, pois o art. 345, I, excepciona a hipótese de pluralidade de réus quando algum deles contestar a ação. A análise deve considerar os limites da defesa apresentada e a situação concreta."},
+{t:"aplicação",q:"Após receber a contestação, o autor identifica que o réu apresentou uma questão preliminar e também alegou um fato que poderia extinguir o direito discutido. Indique quais dispositivos do CPC regulamentam a manifestação do autor nessas duas situações.",aText:"",e:"Art. 351: manifestação sobre alegações do réu relativas às matérias enumeradas no art. 337. Art. 350: manifestação diante de fato impeditivo, modificativo ou extintivo do direito do autor."},
+{t:"discursiva",q:"Explique o instituto da revelia, apresentando seu conceito, seu principal efeito e as situações em que a presunção de veracidade não será aplicada, conforme o art. 345 do CPC.",aText:"",e:"Na resposta, aborde a ausência de contestação no prazo legal, a presunção relativa de veracidade das alegações de fato e as exceções do art. 345: pluralidade de réus com contestação de um deles; direitos indisponíveis; ausência de instrumento público indispensável; e alegações inverossímeis ou contrariadas pelas provas dos autos."},
+{t:"discursiva",q:"Explique a improcedência liminar do pedido, abordando: a) em que momento processual pode ser aplicada; b) as hipóteses do art. 332 do CPC; c) o recurso cabível; d) o prazo para o juiz exercer o juízo de retratação.",aText:"",e:"A resposta deve indicar que ocorre antes da citação, quando não houver necessidade de fase instrutória, nas hipóteses do art. 332: contrariedade a súmula do STF/STJ, acórdão em recursos repetitivos, entendimento firmado em IRDR ou IAC, súmula de tribunal de justiça sobre direito local; também pode haver improcedência liminar por prescrição ou decadência. Cabe apelação; o juiz pode retratar-se em 5 dias (§§ 3º e 4º)."}
+];
+const letters=["A","B","C","D"];
+const root=document.getElementById("questions");
+qs.forEach((x,i)=>{
+ const n=i+1, card=document.createElement("section");card.className="question";
+ let body="";
+ if(x.o){body=x.o.map((v,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span><strong>${letters[j]})</strong> ${v}</span></label>`).join("");}
+ else body=`<textarea name="q${i}" placeholder="Digite sua resposta aqui..."></textarea>`;
+ card.innerHTML=`<div class="qhead"><span class="qnum">QUESTÃO ${n}</span><span class="type">${x.t==="objetiva"?"Múltipla escolha":x.t==="aplicação"?"Aplicação":"Discursiva"}</span></div><h3>${x.q}</h3>${body}`;
+ root.appendChild(card);
+});
+const form=document.getElementById("quiz");
+function updateProgress(){let count=0;qs.forEach((x,i)=>{let el=form.elements["q"+i];if(x.o?!!form.querySelector(`input[name="q${i}"]:checked`):!!el.value.trim())count++});document.getElementById("progressText").textContent=`${count} de 15 questões respondidas`;document.getElementById("progressFill").style.width=(count/15*100)+"%";}
+form.addEventListener("change",updateProgress);form.addEventListener("input",updateProgress);
+document.getElementById("submitBtn").addEventListener("click",()=>{
+ let unanswered=[];qs.forEach((x,i)=>{let el=form.elements["q"+i];if(x.o?!form.querySelector(`input[name="q${i}"]:checked`):!el.value.trim())unanswered.push(i+1)});
+ if(unanswered.length && !confirm(`Você deixou ${unanswered.length} questão(ões) sem resposta (${unanswered.join(", ")}). Deseja entregar mesmo assim?`))return;
+ let score=0, obj=0, details="";
+ qs.forEach((x,i)=>{
+  if(x.o){obj++;let chosen=form.querySelector(`input[name="q${i}"]:checked`);let ok=chosen&&Number(chosen.value)===x.a;if(ok)score++;
+   details+=`<div class="feedback ${ok?"correct":"wrong"}"><strong>Questão ${i+1}: ${ok?"Correta":"Incorreta ou não respondida"}</strong><br>${chosen?`Sua resposta: ${letters[Number(chosen.value)]}.`:"Sem resposta."} ${!ok?`Resposta correta: ${letters[x.a]}. `:""}${x.e}</div>`;
+  }else{let val=form.elements["q"+i].value.trim();details+=`<div class="feedback"><strong>Questão ${i+1} — resposta para revisão</strong><p class="disc-answer">${val?val.replace(/</g,"&lt;"):"Não respondida."}</p><p><strong>Pontos esperados:</strong> ${x.e}</p></div>`;}
+ });
+ const result=document.getElementById("result");result.innerHTML=`<h2>Resultado do simulado</h2><div class="score">${score} / ${obj}</div><p>Você acertou ${score} de ${obj} questões objetivas (${Math.round(score/obj*100)}%). As questões abertas não foram incluídas na pontuação automática.</p><h3>Correção comentada</h3>${details}<p class="small">A correção automática considera apenas as questões objetivas. Nas discursivas, compare sua resposta com os pontos esperados e confira a fundamentação no CPC.</p>`;
+ result.style.display="block";result.scrollIntoView({behavior:"smooth"});
+ document.getElementById("submitBtn").disabled=true;
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{document.getElementById("result").style.display="none";document.getElementById("submitBtn").disabled=false;setTimeout(updateProgress,0)});
+updateProgress();
+</script>
+</body></html>
